@@ -366,16 +366,24 @@ tr:last-child td { border-bottom: none; }
 
 /* ===== PRINT ===== */
 @media print {
-  body > *:not(#printOverlay) { display: none !important; }
+  @page { size: A4; margin: 8mm; }
+  body > *:not(#printOverlay) { display: none !important; visibility: hidden !important; }
   #printOverlay {
     display: block !important;
+    visibility: visible !important;
     position: static !important;
     overflow: visible !important;
     background: white !important;
+    width: 100% !important;
   }
   #printOverlay > div:first-child { display: none !important; }
-  #printContent { padding: 0 !important; margin: 0 !important; }
+  #printContent {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
   * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+  .print-wrap { border: none !important; max-width: 100% !important; }
 }
 
 .tab-content { animation: fadeIn 0.25s; }
@@ -506,22 +514,6 @@ tr:last-child td { border-bottom: none; }
         <img id="v_preview" class="upload-preview">
       </div>
 
-      <div class="section-label">✍️ التوقيعات</div>
-      <div class="signature-section">
-        <div class="sig-box">
-          <div class="sig-label">اسم المعلمة</div>
-          <input class="sig-name-input" type="text" id="v_teacher_sig" placeholder="اسم المعلمة">
-          <div class="sig-line"></div>
-          <small style="color:var(--text-muted)">التوقيع</small>
-        </div>
-        <div class="sig-box">
-          <div class="sig-label">مديرة المدرسة</div>
-          <input class="sig-name-input" type="text" id="v_principal_sig" placeholder="اسم مديرة المدرسة">
-          <div class="sig-line"></div>
-          <small style="color:var(--text-muted)">التوقيع</small>
-        </div>
-      </div>
-
       <div class="btn-row no-print">
         <button class="btn btn-primary" onclick="saveVisit()">💾 حفظ السجل</button>
         <button class="btn btn-accent" onclick="printVisitForm()">🖨️ طباعة / تصدير PDF</button>
@@ -641,22 +633,6 @@ tr:last-child td { border-bottom: none; }
         <img id="s_preview" class="upload-preview">
       </div>
 
-      <div class="section-label">✍️ التوقيعات</div>
-      <div class="signature-section">
-        <div class="sig-box">
-          <div class="sig-label">اسم المعلمة</div>
-          <input class="sig-name-input" type="text" id="s_teacher_sig" placeholder="اسم المعلمة">
-          <div class="sig-line"></div>
-          <small style="color:var(--text-muted)">التوقيع</small>
-        </div>
-        <div class="sig-box">
-          <div class="sig-label">مديرة المدرسة</div>
-          <input class="sig-name-input" type="text" id="s_principal_sig" placeholder="اسم مديرة المدرسة">
-          <div class="sig-line"></div>
-          <small style="color:var(--text-muted)">التوقيع</small>
-        </div>
-      </div>
-
       <div class="btn-row no-print">
         <button class="btn btn-primary" onclick="saveStrategy()">💾 حفظ السجل</button>
         <button class="btn btn-accent" onclick="printStratForm()">🖨️ طباعة / تصدير PDF</button>
@@ -753,22 +729,6 @@ tr:last-child td { border-bottom: none; }
         <div class="upload-icon">📷</div>
         <div class="upload-text">اضغطي لرفع صورة<br><small>JPG, PNG, GIF</small></div>
         <img id="w_preview" class="upload-preview">
-      </div>
-
-      <div class="section-label">✍️ التوقيعات</div>
-      <div class="signature-section">
-        <div class="sig-box">
-          <div class="sig-label">اسم المعلمة</div>
-          <input class="sig-name-input" type="text" id="w_teacher_sig" placeholder="اسم المعلمة">
-          <div class="sig-line"></div>
-          <small style="color:var(--text-muted)">التوقيع</small>
-        </div>
-        <div class="sig-box">
-          <div class="sig-label">مديرة المدرسة</div>
-          <input class="sig-name-input" type="text" id="w_principal_sig" placeholder="اسم مديرة المدرسة">
-          <div class="sig-line"></div>
-          <small style="color:var(--text-muted)">التوقيع</small>
-        </div>
       </div>
 
       <div class="btn-row no-print">
@@ -1365,20 +1325,18 @@ function getHeaderHTML() {
   </div>`;
 }
 
-function getSignatureHTML(teacher, principal) {
+function getSignatureHTML() {
   return `
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;padding-top:20px;border-top:2px solid #d0dce8;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px;padding-top:16px;border-top:2px solid #d0dce8;">
     <div style="text-align:center;">
-      <div style="font-weight:700;color:#1a5276;margin-bottom:8px;">اسم المعلمة</div>
-      <div style="font-size:1rem;font-weight:600;min-height:24px;">${teacher||''}</div>
-      <div style="border-bottom:1.5px solid #999;margin:20px 20px 6px;"></div>
-      <small style="color:#666;">التوقيع</small>
+      <div style="font-weight:700;color:#1a5276;margin-bottom:6px;font-size:0.85rem;">اسم المعلمة</div>
+      <div style="border-bottom:1.5px solid #999;margin:28px 10px 5px;"></div>
+      <small style="color:#666;font-size:0.75rem;">التوقيع</small>
     </div>
     <div style="text-align:center;">
-      <div style="font-weight:700;color:#1a5276;margin-bottom:8px;">مديرة المدرسة</div>
-      <div style="font-size:1rem;font-weight:600;min-height:24px;">${principal||settings.principal||''}</div>
-      <div style="border-bottom:1.5px solid #999;margin:20px 20px 6px;"></div>
-      <small style="color:#666;">التوقيع</small>
+      <div style="font-weight:700;color:#1a5276;margin-bottom:6px;font-size:0.85rem;">مديرة المدرسة</div>
+      <div style="border-bottom:1.5px solid #999;margin:28px 10px 5px;"></div>
+      <small style="color:#666;font-size:0.75rem;">التوقيع</small>
     </div>
   </div>`;
 }
@@ -1386,9 +1344,9 @@ function getSignatureHTML(teacher, principal) {
 function printVisitRecord(id) {
   const r = visits.find(x => x.id===id);
   if(!r) return;
-  const imgHTML = r.image ? `<div style="text-align:center;margin-top:16px;"><img src="${r.image}" style="max-width:320px;max-height:240px;border-radius:8px;border:2px solid #d0dce8;"></div>` : '';
+  const imgHTML = r.image ? `<div style="text-align:center;margin-top:10px;"><img src="${r.image}" style="max-width:260px;max-height:180px;border-radius:8px;border:2px solid #d0dce8;"></div>` : '';
   const html = buildPrintHTML('نموذج الزيارة التبادلية', `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
       ${field('اسم المعلمة الزائرة',r.visitor)}
       ${field('اسم المعلمة المُزارَة',r.visited)}
       ${field('المادة',r.subject)}
@@ -1397,11 +1355,11 @@ function printVisitRecord(id) {
       ${field('الحصة',r.period)}
       ${field('التاريخ',r.date)}
     </div>
-    ${r.goals ? `<div style="margin:12px 0;">${fieldFull('أهداف البرنامج',r.goals)}</div>` : ''}
-    ${r.notes ? `<div style="margin:12px 0;">${fieldFull('أبرز الملاحظات',r.notes)}</div>` : ''}
-    <div style="margin-top:16px;font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:6px;">📷 الشواهد الصورية</div>
+    ${r.goals ? fieldFull('أهداف البرنامج',r.goals) : ''}
+    ${r.notes ? fieldFull('أبرز الملاحظات',r.notes) : ''}
+    <div style="margin-top:10px;font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:4px;font-size:0.85rem;">📷 الشواهد الصورية</div>
     ${imgHTML}
-    ${getSignatureHTML(r.teacher_sig, r.principal_sig)}
+    ${getSignatureHTML()}
   `);
   openPrintWindow(html);
 }
@@ -1409,10 +1367,10 @@ function printVisitRecord(id) {
 function printStratRecord(id) {
   const r = strategies.find(x => x.id===id);
   if(!r) return;
-  const imgHTML = r.image ? `<div style="text-align:center;margin-top:16px;"><img src="${r.image}" style="max-width:320px;max-height:240px;border-radius:8px;border:2px solid #d0dce8;"></div>` : '';
+  const imgHTML = r.image ? `<div style="text-align:center;margin-top:10px;"><img src="${r.image}" style="max-width:260px;max-height:180px;border-radius:8px;border:2px solid #d0dce8;"></div>` : '';
   const html = buildPrintHTML('نموذج استخدام الاستراتيجيات والوسائل', `
-    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:6px;margin-bottom:12px;">المعلومات الأساسية</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:4px;margin-bottom:8px;font-size:0.85rem;">المعلومات الأساسية</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
       ${field('المادة الدراسية',r.subject)}
       ${field('عنوان الدرس',r.lesson)}
       ${field('الصف',r.class)}
@@ -1420,16 +1378,16 @@ function printStratRecord(id) {
       ${field('تاريخ التطبيق',r.date)}
       ${field('عدد الطالبات',r.students)}
     </div>
-    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:6px;margin:16px 0 12px;">تفاصيل الاستراتيجية</div>
+    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:4px;margin:8px 0;font-size:0.85rem;">تفاصيل الاستراتيجية</div>
     ${field('اسم الاستراتيجية المطبقة',r.name)}
     ${fieldFull('وصف موجز للاستراتيجية',r.desc)}
     ${r.objectives?fieldFull('الأهداف التعليمية',r.objectives):''}
-    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:6px;margin:16px 0 12px;">أدوات التنفيذ والنتائج</div>
+    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:4px;margin:8px 0;font-size:0.85rem;">أدوات التنفيذ والنتائج</div>
     ${r.tools?fieldFull('الوسائل التعليمية المستخدمة',r.tools):''}
     ${r.interaction?fieldFull('تفاعل الطالبات',r.interaction):''}
-    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:6px;margin:16px 0 12px;">📷 الشواهد</div>
+    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:4px;margin:8px 0;font-size:0.85rem;">📷 الشواهد</div>
     ${imgHTML}
-    ${getSignatureHTML(r.teacher_sig, r.principal_sig)}
+    ${getSignatureHTML()}
   `);
   openPrintWindow(html);
 }
@@ -1437,9 +1395,9 @@ function printStratRecord(id) {
 function printWorkshopRecord(id) {
   const r = workshops.find(x => x.id===id);
   if(!r) return;
-  const imgHTML = r.image ? `<div style="text-align:center;margin-top:16px;"><img src="${r.image}" style="max-width:320px;max-height:240px;border-radius:8px;border:2px solid #d0dce8;"></div>` : '';
+  const imgHTML = r.image ? `<div style="text-align:center;margin-top:10px;"><img src="${r.image}" style="max-width:260px;max-height:180px;border-radius:8px;border:2px solid #d0dce8;"></div>` : '';
   const html = buildPrintHTML('تقرير حضور ورشة عمل', `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
       ${field('اسم المعلمة',r.teacher)}
       ${field('اسم الورشة',r.workshop)}
       ${field('المادة',r.subject)}
@@ -1448,23 +1406,23 @@ function printWorkshopRecord(id) {
       ${field('التاريخ',r.date)}
       ${field('عدد الطالبات',r.students)}
     </div>
-    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:6px;margin:16px 0 12px;">📷 الشواهد</div>
+    <div style="font-weight:700;color:#1a5276;border-bottom:2px solid #d6eaf8;padding-bottom:4px;margin:8px 0;font-size:0.85rem;">📷 الشواهد</div>
     ${imgHTML}
-    ${getSignatureHTML(r.teacher_sig, r.principal_sig)}
+    ${getSignatureHTML()}
   `);
   openPrintWindow(html);
 }
 
 function field(label, value) {
-  return `<div style="background:#f8fbff;border:1px solid #d0dce8;border-radius:8px;padding:10px 14px;">
-    <div style="font-size:0.78rem;color:#5a6a7a;margin-bottom:4px;">${label}</div>
-    <div style="font-weight:600;color:#1a202c;">${value||'-'}</div>
+  return `<div style="background:#f8fbff;border:1px solid #d0dce8;border-radius:6px;padding:7px 10px;">
+    <div style="font-size:0.7rem;color:#5a6a7a;margin-bottom:2px;">${label}</div>
+    <div style="font-weight:600;color:#1a202c;font-size:0.85rem;">${value||'-'}</div>
   </div>`;
 }
 function fieldFull(label, value) {
-  return `<div style="background:#f8fbff;border:1px solid #d0dce8;border-radius:8px;padding:10px 14px;margin-bottom:10px;">
-    <div style="font-size:0.78rem;color:#5a6a7a;margin-bottom:4px;">${label}</div>
-    <div style="font-weight:500;color:#1a202c;line-height:1.6;">${value||'-'}</div>
+  return `<div style="background:#f8fbff;border:1px solid #d0dce8;border-radius:6px;padding:7px 10px;margin-bottom:6px;">
+    <div style="font-size:0.7rem;color:#5a6a7a;margin-bottom:2px;">${label}</div>
+    <div style="font-weight:500;color:#1a202c;line-height:1.5;font-size:0.85rem;">${value||'-'}</div>
   </div>`;
 }
 
@@ -1473,20 +1431,25 @@ function buildPrintHTML(title, content) {
   <head><meta charset="UTF-8">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family:'Cairo',sans-serif; background:white; margin:0; padding:20px; direction:rtl; color:#1a202c; }
-    @media print { body { padding:10px; } button { display:none!important; } }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:white; direction:rtl; color:#1a202c; font-size:13px; }
+    @media print {
+      @page { size: A4; margin: 8mm; }
+      body { font-size:11px; }
+      button { display:none!important; }
+      .print-wrap { border:none!important; box-shadow:none!important; max-width:100%!important; }
+    }
   </style>
   </head>
   <body>
-  <button onclick="window.print()" style="position:fixed;top:10px;left:10px;background:#1a5276;color:white;border:none;padding:10px 20px;border-radius:20px;font-family:'Cairo',sans-serif;cursor:pointer;font-size:14px;z-index:9999;">🖨️ طباعة</button>
-  <div style="max-width:800px;margin:0 auto;border:1px solid #d0dce8;border-radius:12px;overflow:hidden;">
+  <div class="print-wrap" style="max-width:780px;margin:0 auto;border:1px solid #d0dce8;border-radius:8px;overflow:hidden;">
     ${getHeaderHTML()}
-    <div style="padding:24px 28px;">
-      <h2 style="color:#1a5276;font-size:1.2rem;margin-bottom:20px;text-align:center;border-bottom:3px solid #1a5276;padding-bottom:10px;">${title}</h2>
+    <div style="padding:12px 18px;">
+      <h2 style="color:#1a5276;font-size:1rem;margin-bottom:12px;text-align:center;border-bottom:2px solid #1a5276;padding-bottom:8px;">${title}</h2>
       ${content}
     </div>
-    <div style="background:#f0f4f8;padding:10px 20px;text-align:center;font-size:0.8rem;color:#5a6a7a;border-top:1px solid #d0dce8;">
-      مدارس الإيمان للبنات | نظام التوثيق التربوي | ${new Date().toLocaleDateString('ar-SA')}
+    <div style="background:#f0f4f8;padding:7px 16px;text-align:center;font-size:0.72rem;color:#5a6a7a;border-top:1px solid #d0dce8;">
+      مدارس الإيمان | نظام التوثيق التربوي | ${new Date().toLocaleDateString('ar-SA')}
     </div>
   </div>
   </body></html>`;
@@ -1520,20 +1483,20 @@ function printVisitForm() {
     visitor: val('v_visitor'), visited: val('v_visited'), subject: val('v_subject'),
     class: val('v_class'), day: val('v_day'), period: val('v_period'), date: val('v_date'),
     goals: val('v_goals'), notes: val('v_notes'),
-    teacher_sig: val('v_teacher_sig'), principal_sig: val('v_principal_sig'),
     image: getBase64('v_image')
   };
-  const imgHTML = r.image ? `<div style="text-align:center;margin-top:16px;"><img src="${r.image}" style="max-width:320px;max-height:240px;border-radius:8px;"></div>` : '';
+  const imgHTML = r.image ? `<div style="text-align:center;margin-top:10px;"><img src="${r.image}" style="max-width:260px;max-height:180px;border-radius:8px;border:1px solid #d0dce8;"></div>` : '';
   const html = buildPrintHTML('نموذج الزيارة التبادلية', `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
       ${field('اسم المعلمة الزائرة',r.visitor)} ${field('اسم المعلمة المُزارَة',r.visited)}
       ${field('المادة',r.subject)} ${field('الصف',r.class)}
       ${field('اليوم',r.day)} ${field('الحصة',r.period)} ${field('التاريخ',r.date)}
     </div>
-    ${r.goals?`${fieldFull('أهداف البرنامج',r.goals)}`:''}
-    ${r.notes?`${fieldFull('أبرز الملاحظات',r.notes)}`:''}
+    ${r.goals?fieldFull('أهداف البرنامج',r.goals):''}
+    ${r.notes?fieldFull('أبرز الملاحظات',r.notes):''}
+    <div style="font-weight:700;color:#1a5276;border-bottom:1px solid #d6eaf8;padding-bottom:3px;margin:8px 0 4px;font-size:0.8rem;">📷 الشواهد الصورية</div>
     ${imgHTML}
-    ${getSignatureHTML(r.teacher_sig, r.principal_sig)}
+    ${getSignatureHTML()}
   `);
   openPrintWindow(html);
 }
@@ -1544,23 +1507,23 @@ function printStratForm() {
     semester: val('s_semester'), date: val('s_date'), students: val('s_students'),
     name: val('s_name'), desc: val('s_desc'), objectives: val('s_objectives'),
     tools: val('s_tools'), interaction: val('s_interaction'),
-    teacher_sig: val('s_teacher_sig'), principal_sig: val('s_principal_sig'),
     image: getBase64('s_image')
   };
-  const imgHTML = r.image ? `<div style="text-align:center;margin-top:16px;"><img src="${r.image}" style="max-width:320px;max-height:240px;border-radius:8px;"></div>` : '';
+  const imgHTML = r.image ? `<div style="text-align:center;margin-top:10px;"><img src="${r.image}" style="max-width:260px;max-height:180px;border-radius:8px;border:1px solid #d0dce8;"></div>` : '';
   const html = buildPrintHTML('نموذج الاستراتيجيات والوسائل', `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
       ${field('المادة',r.subject)} ${field('الدرس',r.lesson)}
       ${field('الصف',r.class)} ${field('الفصل',r.semester)}
       ${field('التاريخ',r.date)} ${field('العدد',r.students)}
     </div>
     ${field('اسم الاستراتيجية',r.name)}
-    ${fieldFull('وصف الاستراتيجية',r.desc)}
+    <div style="margin-top:6px;">${fieldFull('وصف الاستراتيجية',r.desc)}</div>
     ${r.objectives?fieldFull('الأهداف التعليمية',r.objectives):''}
     ${r.tools?fieldFull('الوسائل المستخدمة',r.tools):''}
     ${r.interaction?fieldFull('تفاعل الطالبات',r.interaction):''}
+    <div style="font-weight:700;color:#1a5276;border-bottom:1px solid #d6eaf8;padding-bottom:3px;margin:8px 0 4px;font-size:0.8rem;">📷 الشواهد</div>
     ${imgHTML}
-    ${getSignatureHTML(r.teacher_sig, r.principal_sig)}
+    ${getSignatureHTML()}
   `);
   openPrintWindow(html);
 }
@@ -1569,18 +1532,18 @@ function printWorkshopForm() {
   const r = {
     teacher: val('w_teacher'), workshop: val('w_workshop'), subject: val('w_subject'),
     class: val('w_class'), day: val('w_day'), date: val('w_date'), students: val('w_students'),
-    teacher_sig: val('w_teacher_sig'), principal_sig: val('w_principal_sig'),
     image: getBase64('w_image')
   };
-  const imgHTML = r.image ? `<div style="text-align:center;margin-top:16px;"><img src="${r.image}" style="max-width:320px;max-height:240px;border-radius:8px;"></div>` : '';
+  const imgHTML = r.image ? `<div style="text-align:center;margin-top:10px;"><img src="${r.image}" style="max-width:260px;max-height:180px;border-radius:8px;border:1px solid #d0dce8;"></div>` : '';
   const html = buildPrintHTML('تقرير حضور ورشة عمل', `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
       ${field('اسم المعلمة',r.teacher)} ${field('اسم الورشة',r.workshop)}
       ${field('المادة',r.subject)} ${field('الصف',r.class)}
       ${field('اليوم',r.day)} ${field('التاريخ',r.date)} ${field('العدد',r.students)}
     </div>
+    <div style="font-weight:700;color:#1a5276;border-bottom:1px solid #d6eaf8;padding-bottom:3px;margin:8px 0 4px;font-size:0.8rem;">📷 الشواهد</div>
     ${imgHTML}
-    ${getSignatureHTML(r.teacher_sig, r.principal_sig)}
+    ${getSignatureHTML()}
   `);
   openPrintWindow(html);
 }
